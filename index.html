@@ -4,172 +4,118 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>School Timetable</title>
+<title>JSS1 Timetable</title>
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
 
 <style>
-:root {
-    --bg: #f5f7f8;
-    --surface: #ffffff;
-    --primary: #405d68;
-    --text: #34434a;
-    --muted: #89969b;
-    --border: #e8edef;
-    --joint: #e9f2ee;
-    --joint-text: #547a68;
+* {
+    box-sizing: border-box;
 }
-
-* { box-sizing: border-box; }
 
 body {
     margin: 0;
-    padding: 35px 20px;
-    background: var(--bg);
-    color: var(--text);
+    padding: 25px;
+    background: #f5f7f8;
+    color: #34434a;
     font-family: 'DM Sans', sans-serif;
 }
 
 header {
-    max-width: 1150px;
-    margin: auto;
     text-align: center;
-    padding: 25px 10px 35px;
+    margin-bottom: 22px;
 }
 
-header h1 {
+h1 {
     font-family: 'Manrope', sans-serif;
-    font-size: 30px;
-    font-weight: 800;
-    letter-spacing: -1px;
-    margin-bottom: 8px;
-    color: var(--primary);
+    color: #405d68;
+    font-size: 26px;
+    margin: 0 0 6px;
 }
 
 header p {
-    color: var(--muted);
-    font-size: 14px;
+    color: #89969b;
+    font-size: 13px;
+    margin: 0;
 }
 
-.school-details {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin-top: 20px;
-}
-
-.school-details span {
-    background: white;
-    border: 1px solid var(--border);
-    padding: 9px 16px;
-    border-radius: 30px;
+.school {
+    margin-top: 12px;
     font-size: 12px;
     color: #66767c;
 }
 
-.class-section {
-    max-width: 1150px;
-    margin: 0 auto 28px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 24px;
-    box-shadow: 0 5px 20px rgba(40,60,70,.035);
+.container {
+    max-width: 1300px;
+    margin: auto;
+    background: white;
+    padding: 15px;
+    border: 1px solid #e8edef;
+    border-radius: 10px;
     overflow-x: auto;
-}
-
-.class-section h2 {
-    font-family: 'Manrope', sans-serif;
-    font-size: 19px;
-    font-weight: 700;
-    color: var(--primary);
-    margin: 0 0 18px;
 }
 
 table {
     width: 100%;
-    min-width: 720px;
+    min-width: 1050px;
     border-collapse: collapse;
+    table-layout: fixed;
+}
+
+caption {
+    font-family: 'Manrope', sans-serif;
+    font-weight: 700;
+    font-size: 17px;
+    color: #405d68;
+    padding: 10px;
 }
 
 th {
-    background: #f3f6f6;
-    color: #68777d;
+    background: #edf2f3;
+    color: #52666d;
     font-size: 11px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: .7px;
-    padding: 14px 9px;
+    padding: 12px 6px;
 }
 
 td {
-    border-bottom: 1px solid var(--border);
+    border: 1px solid #e8edef;
     text-align: center;
-    padding: 14px 9px;
-    font-size: 12px;
-}
-
-tr:last-child td {
-    border-bottom: none;
-}
-
-.day {
-    background: #f8faf9;
-    color: var(--primary);
-    font-weight: 700;
-    letter-spacing: .3px;
-}
-
-.period {
-    color: #78868b;
-    font-weight: 600;
-}
-
-.duration {
-    color: var(--muted);
+    padding: 13px 6px;
     font-size: 11px;
 }
 
-.joint {
-    background: var(--joint);
-    color: var(--joint-text);
+.day {
+    background: #f5f8f8;
+    color: #405d68;
     font-weight: 700;
-    border-radius: 5px;
+    width: 85px;
 }
 
-footer {
-    text-align: center;
-    color: var(--muted);
-    font-size: 12px;
-    padding: 20px;
+.joint {
+    background: #e9f2ee;
+    color: #547a68;
+    font-weight: 700;
 }
 
-button {
-    display: block;
-    margin: 25px auto;
-    background: var(--primary);
-    color: white;
-    border: 0;
-    padding: 13px 25px;
-    border-radius: 8px;
-    font-family: inherit;
-    font-weight: 600;
-    cursor: pointer;
+.break {
+    background: #fff4e5;
+    color: #a36d2b;
+    font-weight: 700;
+    letter-spacing: .5px;
 }
 
-button:hover {
-    opacity: .85;
+small {
+    color: #89969b;
+    font-size: 10px;
 }
 
-@media print {
-    body { background: white; padding: 5px; }
-    button { display: none; }
-    .class-section {
-        box-shadow: none;
-        page-break-after: always;
+@media (max-width: 600px) {
+    body {
+        padding: 12px;
+    }
+
+    h1 {
+        font-size: 21px;
     }
 }
 </style>
@@ -179,108 +125,84 @@ button:hover {
 
 <header>
     <h1>Weekly Academic Timetable</h1>
-    <p>Secondary School · Monday to Friday</p>
-
-    <div class="school-details">
-        <span>School: __________________</span>
-        <span>Session: __________________</span>
-        <span>6 Classes · 12 Arms</span>
+    <p>Monday – Friday</p>
+    <div class="school">
+        JSS1A & JSS1B
     </div>
 </header>
 
-<div id="timetables"></div>
+<div class="container">
 
+<table>
+    <caption>JSS1 Class Timetable</caption>
 
-<footer>
-    Academic Timetable · School Administration
-</footer>
+    <thead>
+        <tr>
+            <th scope="col">Day</th>
+            <th scope="col">8:00 – 9:00</th>
+            <th scope="col">9:00 – 10:00</th>
+            <th scope="col">10:00 – 11:00</th>
+            <th scope="col">11:00 – 11:30</th>
+            <th scope="col">11:30 – 12:30</th>
+            <th scope="col">12:30 – 1:30</th>
+            <th scope="col">1:30 – 2:30</th>
+            <th scope="col">2:30 – 3:30</th>
+        </tr>
+    </thead>
+
+    <tbody id="timetable"></tbody>
+</table>
+
+</div>
 
 <script>
 const days = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"];
 
-const junior = [
-    "English Language", "Mathematics",
-    "Basic Science", "Basic Technology",
-    "Social Studies", "Civic Education",
-    "Agricultural Science", "Computer Studies",
-    "Business Studies", "Home Economics",
-    "Physical Education", "Creative Arts",
-    "French", "Religious Studies"
+const subjects = [
+    "English Language",
+    "Mathematics",
+    "Basic Science",
+    "Basic Technology",
+    "Social Studies",
+    "Civic Education",
+    "Agricultural Science",
+    "Computer Studies",
+    "Business Studies",
+    "Home Economics",
+    "Physical Education",
+    "Creative Arts",
+    "French",
+    "CRS"
 ];
 
-const senior = [
-    "English Language", "Mathematics",
-    "Biology", "Chemistry", "Physics",
-    "Economics", "Government",
-    "Literature in English", "Geography",
-    "Agricultural Science", "Commerce",
-    "Financial Accounting", "Computer Studies",
-    "Civic Education", "Physical Education",
-    "Religious Studies"
-];
+const jointPeriods = [2];
 
-const classes = [
-    {name:"JSS 1", level:"junior"},
-    {name:"JSS 2", level:"junior"},
-    {name:"JSS 3", level:"junior"},
-    {name:"SS 1", level:"senior"},
-    {name:"SS 2", level:"senior"},
-    {name:"SS 3", level:"senior"}
-];
+let html = "";
 
-const jointPeriods = [0, 3];
+days.forEach((day, d) => {
+    html += `<tr><td class="day">${day}</td>`;
 
-function makeTimetable(cls, classIndex) {
-    const subjects = cls.level === "junior" ? junior : senior;
-
-    let html = `
-    <section class="class-section">
-    <h2>${cls.name}</h2>
-    <table>
-    <thead>
-    <tr>
-    <th>Day</th>
-    <th>Period</th>
-    <th>Duration</th>
-    <th>${cls.name}A</th>
-    <th>${cls.name}B</th>
-    </tr>
-    </thead><tbody>`;
-
-    days.forEach((day, d) => {
-        for (let p = 0; p < 6; p++) {
-            const index = (d * 6 + p + classIndex * 2) % subjects.length;
-            const a = subjects[index];
-            const b = subjects[(index + 3 + classIndex) % subjects.length];
-            const joint = jointPeriods.includes(p);
-            const duration = d === 4 ? "40 min" : "60 min";
-
-            html += "<tr>";
-
-            if (p === 0) {
-                html += `<td class="day" rowspan="6">${day}</td>`;
-            }
-
-            html += `
-            <td class="period">Period ${p + 1}</td>
-             <td class="duration">${duration}</td>`;
-
-            if (joint) {
-                html += `<td class="joint" colspan="2">${a}</td>`;
-            } else {
-                html += `<td>${a}</td><td>${b}</td>`;
-            }
-
-            html += "</tr>";
+    for (let p = 0; p < 8; p++) {
+        if (p === 3) {
+            html += `<td class="break">BREAK<br><small>11:00 – 11:30</small></td>`;
+            continue;
         }
-    });
 
-    html += "</tbody></table></section>";
-    return html;
-}
+        const subjectA = subjects[(d * 3 + p) % subjects.length];
+        const subjectB = subjects[(d * 3 + p + 5) % subjects.length];
 
-document.getElementById("timetables").innerHTML =
-    classes.map(makeTimetable).join("");
+        if (jointPeriods.includes(p)) {
+            html += `<td class="joint" colspan="2">${subjectA}<br><small>JSS1A & JSS1B · Joint Class</small></td>`;
+            p++;
+        } else {
+            html += `<td>${subjectA}<br><small>JSS1A</small><br>${subjectB}<br><small>JSS1B</small></td>`;
+        }
+    }
+
+    html += "</tr>";
+});
+
+document.getElementById("timetable").innerHTML = html;
 </script>
 
 </body>
