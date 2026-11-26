@@ -1,0 +1,287 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>School Timetable</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --bg: #f5f7f8;
+    --surface: #ffffff;
+    --primary: #405d68;
+    --text: #34434a;
+    --muted: #89969b;
+    --border: #e8edef;
+    --joint: #e9f2ee;
+    --joint-text: #547a68;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    padding: 35px 20px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+}
+
+header {
+    max-width: 1150px;
+    margin: auto;
+    text-align: center;
+    padding: 25px 10px 35px;
+}
+
+header h1 {
+    font-family: 'Manrope', sans-serif;
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    margin-bottom: 8px;
+    color: var(--primary);
+}
+
+header p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.school-details {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.school-details span {
+    background: white;
+    border: 1px solid var(--border);
+    padding: 9px 16px;
+    border-radius: 30px;
+    font-size: 12px;
+    color: #66767c;
+}
+
+.class-section {
+    max-width: 1150px;
+    margin: 0 auto 28px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px;
+    box-shadow: 0 5px 20px rgba(40,60,70,.035);
+    overflow-x: auto;
+}
+
+.class-section h2 {
+    font-family: 'Manrope', sans-serif;
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--primary);
+    margin: 0 0 18px;
+}
+
+table {
+    width: 100%;
+    min-width: 720px;
+    border-collapse: collapse;
+}
+
+th {
+    background: #f3f6f6;
+    color: #68777d;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .7px;
+    padding: 14px 9px;
+}
+
+td {
+    border-bottom: 1px solid var(--border);
+    text-align: center;
+    padding: 14px 9px;
+    font-size: 12px;
+}
+
+tr:last-child td {
+    border-bottom: none;
+}
+
+.day {
+    background: #f8faf9;
+    color: var(--primary);
+    font-weight: 700;
+    letter-spacing: .3px;
+}
+
+.period {
+    color: #78868b;
+    font-weight: 600;
+}
+
+.duration {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.joint {
+    background: var(--joint);
+    color: var(--joint-text);
+    font-weight: 700;
+    border-radius: 5px;
+}
+
+footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+    padding: 20px;
+}
+
+button {
+    display: block;
+    margin: 25px auto;
+    background: var(--primary);
+    color: white;
+    border: 0;
+    padding: 13px 25px;
+    border-radius: 8px;
+    font-family: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+button:hover {
+    opacity: .85;
+}
+
+@media print {
+    body { background: white; padding: 5px; }
+    button { display: none; }
+    .class-section {
+        box-shadow: none;
+        page-break-after: always;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Weekly Academic Timetable</h1>
+    <p>Secondary School · Monday to Friday</p>
+
+    <div class="school-details">
+        <span>School: __________________</span>
+        <span>Session: __________________</span>
+        <span>6 Classes · 12 Arms</span>
+    </div>
+</header>
+
+<div id="timetables"></div>
+
+
+<footer>
+    Academic Timetable · School Administration
+</footer>
+
+<script>
+const days = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"];
+
+const junior = [
+    "English Language", "Mathematics",
+    "Basic Science", "Basic Technology",
+    "Social Studies", "Civic Education",
+    "Agricultural Science", "Computer Studies",
+    "Business Studies", "Home Economics",
+    "Physical Education", "Creative Arts",
+    "French", "Religious Studies"
+];
+
+const senior = [
+    "English Language", "Mathematics",
+    "Biology", "Chemistry", "Physics",
+    "Economics", "Government",
+    "Literature in English", "Geography",
+    "Agricultural Science", "Commerce",
+    "Financial Accounting", "Computer Studies",
+    "Civic Education", "Physical Education",
+    "Religious Studies"
+];
+
+const classes = [
+    {name:"JSS 1", level:"junior"},
+    {name:"JSS 2", level:"junior"},
+    {name:"JSS 3", level:"junior"},
+    {name:"SS 1", level:"senior"},
+    {name:"SS 2", level:"senior"},
+    {name:"SS 3", level:"senior"}
+];
+
+const jointPeriods = [0, 3];
+
+function makeTimetable(cls, classIndex) {
+    const subjects = cls.level === "junior" ? junior : senior;
+
+    let html = `
+    <section class="class-section">
+    <h2>${cls.name}</h2>
+    <table>
+    <thead>
+    <tr>
+    <th>Day</th>
+    <th>Period</th>
+    <th>Duration</th>
+    <th>${cls.name}A</th>
+    <th>${cls.name}B</th>
+    </tr>
+    </thead><tbody>`;
+
+    days.forEach((day, d) => {
+        for (let p = 0; p < 6; p++) {
+            const index = (d * 6 + p + classIndex * 2) % subjects.length;
+            const a = subjects[index];
+            const b = subjects[(index + 3 + classIndex) % subjects.length];
+            const joint = jointPeriods.includes(p);
+            const duration = d === 4 ? "40 min" : "60 min";
+
+            html += "<tr>";
+
+            if (p === 0) {
+                html += `<td class="day" rowspan="6">${day}</td>`;
+            }
+
+            html += `
+            <td class="period">Period ${p + 1}</td>
+             <td class="duration">${duration}</td>`;
+
+            if (joint) {
+                html += `<td class="joint" colspan="2">${a}</td>`;
+            } else {
+                html += `<td>${a}</td><td>${b}</td>`;
+            }
+
+            html += "</tr>";
+        }
+    });
+
+    html += "</tbody></table></section>";
+    return html;
+}
+
+document.getElementById("timetables").innerHTML =
+    classes.map(makeTimetable).join("");
+</script>
+
+</body>
+</html>
